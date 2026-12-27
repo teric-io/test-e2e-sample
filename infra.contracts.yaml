@@ -1,0 +1,34 @@
+contract_version: "1.1"
+repository: teric-io/test-e2e-sample
+project: test-e2e-sample
+updated_at: "2026-12-27"
+dependency_spec:
+  coverage: complete
+  checks:
+    contract-workflow:
+      subject: repo:test-e2e-sample
+      category: delivery
+      target: workflow:test-e2e-sample/.github/workflows/infra-contract.yml
+      target_repo: teric-io/test-e2e-sample
+      expect: required
+      protected: false
+      purpose: Check the root contract on pull requests to main and pushes to main.
+      evidence: teric-io/test-e2e-sample@f60c722f358be85501963ddd65bbd09cb95dfc26:.github/workflows/infra-contract.yml:1
+    hosted-runner:
+      subject: repo:test-e2e-sample
+      category: delivery
+      target: runner:ubuntu-latest
+      target_repo: teric-io/test-e2e-sample
+      expect: required
+      protected: false
+      purpose: Run the contract check on a GitHub-hosted Linux runner.
+      evidence: teric-io/test-e2e-sample@f60c722f358be85501963ddd65bbd09cb95dfc26:.github/workflows/infra-contract.yml:15
+    contract-action:
+      subject: repo:test-e2e-sample
+      category: delivery
+      target: github_action:teric-io/.github/actions/validate-contract@a27828aa42de9ba594aeb3ca8a00318979f956e0
+      target_repo: teric-io/.github
+      expect: required
+      protected: false
+      purpose: Validate the contract at the event revision without checking out fixture code.
+      evidence: teric-io/test-e2e-sample@f60c722f358be85501963ddd65bbd09cb95dfc26:.github/workflows/infra-contract.yml:19
