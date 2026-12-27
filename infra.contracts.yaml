@@ -3,7 +3,7 @@ repository: teric-io/test-e2e-sample
 project: test-e2e-sample
 updated_at: "2026-12-27"
 dependency_spec:
-  coverage: partial
+  coverage: complete
   checks:
     contract-workflow:
       subject: repo:test-e2e-sample
