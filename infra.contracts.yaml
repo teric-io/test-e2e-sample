@@ -1,10 +1,38 @@
 contract_version: "1.1"
 repository: teric-io/test-e2e-sample
 project: test-e2e-sample
-updated_at: "2026-12-27"
+updated_at: "2026-12-28"
 dependency_spec:
   coverage: complete
   checks:
+    event-pull-request-target:
+      subject: repo:test-e2e-sample
+      target: github_event:pull_request_target
+      category: delivery
+      expect: required
+      protected: false
+      target_repo: teric-io/test-e2e-sample
+      purpose: Validate the exact proposed root file using the trusted base for pull requests to main. The trigger
+        alone does not prove a run.
+      evidence: teric-io/test-e2e-sample@eddabd9cef6f53596d1514886f44b03dace51183:.github/workflows/infra-contract.yml:4
+    event-push:
+      subject: repo:test-e2e-sample
+      target: github_event:push
+      category: delivery
+      expect: required
+      protected: false
+      target_repo: teric-io/test-e2e-sample
+      purpose: Validate the root declaration on a push to main using the pinned reader.
+      evidence: teric-io/test-e2e-sample@eddabd9cef6f53596d1514886f44b03dace51183:.github/workflows/infra-contract.yml:7
+    token-infra-contract-validate-contents-read:
+      subject: repo:test-e2e-sample
+      target: external:github-token:test-e2e-sample/.github/workflows/infra-contract.yml:validate:contents:read
+      category: permission
+      expect: required
+      protected: false
+      target_repo: teric-io/test-e2e-sample
+      purpose: Read the proposed root contract for the pinned reader without executing repository code.
+      evidence: teric-io/test-e2e-sample@eddabd9cef6f53596d1514886f44b03dace51183:.github/workflows/infra-contract.yml:11
     contract-workflow:
       subject: repo:test-e2e-sample
       category: delivery
