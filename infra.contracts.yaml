@@ -1,7 +1,7 @@
 contract_version: "1.1"
 repository: teric-io/test-e2e-sample
 project: test-e2e-sample
-updated_at: "2026-12-28"
+updated_at: "2026-12-30"
 dependency_spec:
   coverage: complete
   checks:
@@ -54,9 +54,9 @@ dependency_spec:
     contract-action:
       subject: repo:test-e2e-sample
       category: delivery
-      target: github_action:teric-io/.github/actions/validate-contract@a27828aa42de9ba594aeb3ca8a00318979f956e0
+      target: github_action:teric-io/.github/actions/validate-contract@ca01c862e1619d550d13044dcaa418df4c7c9e66
       target_repo: teric-io/.github
       expect: required
       protected: false
-      purpose: Validate the contract at the event revision without checking out fixture code.
-      evidence: teric-io/test-e2e-sample@f60c722f358be85501963ddd65bbd09cb95dfc26:.github/workflows/infra-contract.yml:19
+      purpose: Validate the root contract at the event revision without checking out fixture code. Invalid, missing or renamed contracts fail. A valid version 1.1 contract with partial coverage passes with a fixed warning.
+      evidence: teric-io/.github@ca01c862e1619d550d13044dcaa418df4c7c9e66:actions/validate-contract/action.yml:1
